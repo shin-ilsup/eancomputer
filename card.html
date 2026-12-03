@@ -188,6 +188,42 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ── 연락처 저장 안내 (닫기 전까지 남아 있는 하단 카드) ── */
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:120;
+    display:none;padding:26px 12px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(11,26,51,0) 0%,rgba(11,26,51,.20) 100%);
+  }
+  .sheet.on{display:block}
+  .sheet-box{
+    position:relative;max-width:440px;margin:0 auto;background:#fff;
+    border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 18px 44px -14px rgba(11,26,51,.5);
+    padding:16px 16px 14px;
+    animation:sheetUp .22s ease-out;
+  }
+  @keyframes sheetUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .sheet-x{
+    position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;
+    background:#f1f5fb;color:#64748b;font-size:14px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;
+  }
+  .sheet-x:active{background:#e6edf7}
+  .sheet-t{margin:0 30px 6px 0;font-size:14.5px;font-weight:800;letter-spacing:-.35px;color:var(--ink);line-height:1.4}
+  .sheet-d{margin:0;font-size:12.5px;font-weight:600;color:#54637a;letter-spacing:-.2px;line-height:1.6;word-break:keep-all}
+  .sheet-d b{color:var(--brand);font-weight:800}
+  .sheet-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .sheet-btn{
+    flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;
+    font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.25px;line-height:1.3;
+    padding:11px 12px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center;
+    border:1px solid var(--line);background:#f8fafd;color:var(--ink);
+    transition:transform .12s ease,background .15s;
+  }
+  .sheet-btn:active{transform:scale(.98)}
+  .sheet-btn.primary{background:linear-gradient(180deg,#1a6df0,#0b57d0);border-color:#0b57d0;color:#fff}
+  .sheet-btn[hidden]{display:none}
+
   @media (max-width:379px){
     .btn .bl b{font-size:12.5px}
     .btn{gap:8px;padding:9px 10px}
@@ -332,6 +368,19 @@
   </div>
 </main>
 
+<!-- 연락처 저장 안내: 저장 후에도 사라지지 않고 남는 카드 -->
+<div class="sheet" id="vcardSheet" role="dialog" aria-labelledby="vcardSheetTitle" aria-describedby="vcardSheetDesc">
+  <div class="sheet-box">
+    <button class="sheet-x" type="button" id="vcardSheetClose" aria-label="안내 닫기">✕</button>
+    <p class="sheet-t" id="vcardSheetTitle">연락처 파일(이안컴퓨터-가좌점.vcf)을 저장했어요!</p>
+    <p class="sheet-d" id="vcardSheetDesc">상단 알림창이나 <b>다운로드 목록</b>에서 <b>이안컴퓨터-가좌점.vcf</b> 파일을 눌러 <b>‘연락처로 열기’</b>를 선택해 주세요.</p>
+    <div class="sheet-acts">
+      <a class="sheet-btn primary" id="vcardOpen" href="./iancom-card.vcf" target="_blank" rel="noopener" data-action="vcard_open" hidden>연락처 파일 열기</a>
+      <button class="sheet-btn" type="button" id="copyTelBtn">전화번호 복사 (032-577-9505)</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -340,7 +389,7 @@
 
   var SHOP = {
     name: "이안컴퓨터 가좌점",
-    fullName: "이안컴퓨터 가좌점 (신일섭)",
+    fullName: "이안컴퓨터 가좌점 (대표 신일섭)",
     ceo: "신일섭",
     tel: "032-577-9505",
     addr: "인천광역시 서해구 고래울로24번길 1",
@@ -412,48 +461,155 @@
   }
   shopStatus();
 
-  /* ── vCard 3.0 생성·저장 ───────────────── */
+  /* ── vCard 3.0 생성 (정적 파일 iancom-card.vcf와 같은 내용) ── */
+  var VCARD_FILE_NAME = "이안컴퓨터-가좌점.vcf";
+  var VCARD_FILE_URL = "./iancom-card.vcf";
+
   function vcardText() {
     var eol = "\r\n";
     return [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      "N:;신일섭;;;",
-      "FN:" + SHOP.fullName,
-      "ORG:" + SHOP.name,
-      "TITLE:대표",
+      "N;CHARSET=UTF-8:;" + SHOP.ceo + ";;;",
+      "FN;CHARSET=UTF-8:" + SHOP.fullName,
+      "ORG;CHARSET=UTF-8:" + SHOP.name,
+      "TITLE;CHARSET=UTF-8:대표",
       "TEL;TYPE=WORK,VOICE:" + SHOP.tel,
-      "ADR;TYPE=WORK:;;" + SHOP.addr + ";" + SHOP.addrRegion + ";" + SHOP.addrCity + ";" + SHOP.zip + ";" + SHOP.country,
+      "ADR;TYPE=WORK;CHARSET=UTF-8:;;" + SHOP.addr + ";" + SHOP.addrRegion + ";" + SHOP.addrCity + ";" + SHOP.zip + ";" + SHOP.country,
       "URL:" + SHOP.url,
-      "NOTE:" + SHOP.note,
+      "NOTE;CHARSET=UTF-8:" + SHOP.note,
       "REV:" + new Date().toISOString(),
       "END:VCARD",
       ""
     ].join(eol);
   }
 
-  function saveVCard() {
-    var text = vcardText();
-    var fileName = "이안컴퓨터-가좌점-신일섭.vcf";
+  /* 파일 공유(안드로이드/iOS 공유 시트)에서 쓸 File 객체 */
+  function makeVCardFile() {
+    var blob = new Blob([vcardText()], { type: "text/vcard;charset=utf-8" });
     try {
-      var blob = new Blob(["\ufeff" + text], { type: "text/vcard;charset=utf-8" });
+      return new File([blob], VCARD_FILE_NAME, { type: "text/vcard;charset=utf-8" });
+    } catch (e) {
+      try { blob.name = VCARD_FILE_NAME; } catch (e2) {}
+      return blob;
+    }
+  }
+
+  /* ── 연락처 저장 안내 카드 ─────────────── */
+  var sheetEl = document.getElementById("vcardSheet");
+  var sheetTitleEl = document.getElementById("vcardSheetTitle");
+  var sheetDescEl = document.getElementById("vcardSheetDesc");
+  var sheetOpenEl = document.getElementById("vcardOpen");
+  var sheetChecked = false;
+
+  var SHEET_MSG = {
+    saved: {
+      title: "연락처 파일(이안컴퓨터-가좌점.vcf)을 저장했어요!",
+      desc: "상단 알림창이나 <b>다운로드 목록</b>에서 <b>이안컴퓨터-가좌점.vcf</b> 파일을 눌러 <b>‘연락처로 열기’</b>를 선택해 주세요."
+    },
+    blocked: {
+      title: "이 브라우저에서는 자동 저장이 막혀 있어요",
+      desc: "아래 <b>연락처 파일 열기</b>를 눌러 보시고, 그래도 안 되면 <b>전화번호 복사</b>로 번호를 저장해 주세요."
+    }
+  };
+
+  function hideVCardSheet() {
+    if (sheetEl) sheetEl.classList.remove("on");
+  }
+
+  /* 정적 .vcf 파일이 서버에 있으면 '연락처 파일 열기' 버튼을 보여준다 */
+  function checkStaticVCard() {
+    if (sheetChecked || !sheetOpenEl || !window.fetch) return;
+    fetch(VCARD_FILE_URL, { method: "HEAD", cache: "no-store" }).then(function (res) {
+      sheetChecked = true;
+      if (res && res.ok) sheetOpenEl.hidden = false;
+    }).catch(function () {});
+  }
+
+  function showVCardSheet(kind) {
+    if (!sheetEl) return;
+    var msg = SHEET_MSG[kind] || SHEET_MSG.saved;
+    if (sheetTitleEl) sheetTitleEl.textContent = msg.title;
+    if (sheetDescEl) sheetDescEl.innerHTML = msg.desc;
+    sheetEl.classList.add("on");
+    checkStaticVCard();
+  }
+
+  /* 2순위: 파일 내려받기 + 안내 카드 */
+  function downloadVCard() {
+    var done = false;
+    try {
+      var blob = new Blob([vcardText()], { type: "text/vcard;charset=utf-8" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = fileName;
+      a.download = VCARD_FILE_NAME;
       a.rel = "noopener";
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();
+      done = true;
       setTimeout(function () {
         if (a.parentNode) a.parentNode.removeChild(a);
         URL.revokeObjectURL(url);
       }, 1500);
-      toast("연락처 파일을 내려받았어요. 열어서 '추가'를 눌러주세요.");
-      track("vcard_save");
     } catch (e) {
-      toast("이 브라우저에서는 저장이 안 돼요. 032-577-9505로 전화 주세요.");
+      done = false;
     }
+    showVCardSheet(done ? "saved" : "blocked");
+    track(done ? "vcard_download" : "vcard_download_fail");
+  }
+
+  /* 1순위: 공유 시트로 .vcf 파일 넘기기 (가능한 브라우저만) */
+  function shareVCardFile(file) {
+    if (!navigator.share || !navigator.canShare) return false;
+    var canShare = false;
+    try { canShare = !!navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
+    if (!canShare) return false;
+    try {
+      navigator.share({
+        files: [file],
+        title: SHOP.name + " 연락처",
+        text: SHOP.name + " · " + SHOP.tel + " · " + SHOP.addr
+      }).then(function () {
+        track("vcard_share_done");
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") { track("vcard_share_cancel"); return; }
+        track("vcard_share_fail");
+        downloadVCard();
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveVCard() {
+    track("vcard_save");
+    if (shareVCardFile(makeVCardFile())) return;
+    downloadVCard();
+  }
+
+  /* ── 전화번호 복사 ─────────────────────── */
+  var copyTelBtn = document.getElementById("copyTelBtn");
+  var copyTelLabel = copyTelBtn ? copyTelBtn.textContent : "";
+
+  function markTelCopied() {
+    if (!copyTelBtn) return;
+    copyTelBtn.textContent = "전화번호 복사했어요 ✓";
+    setTimeout(function () { copyTelBtn.textContent = copyTelLabel; }, 2400);
+  }
+
+  function copyTel() {
+    var tel = SHOP.tel;
+    var done = function () { markTelCopied(); track("tel_copy"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tel).then(done, function () {
+        if (fallbackCopy(tel)) done();
+      });
+      return;
+    }
+    if (fallbackCopy(tel)) done();
   }
 
   /* ── 명함 링크 공유/복사 ───────────────── */
@@ -508,6 +664,17 @@
 
   var shareBtn = document.getElementById("shareBtn");
   if (shareBtn) shareBtn.addEventListener("click", shareCard);
+
+  if (copyTelBtn) copyTelBtn.addEventListener("click", copyTel);
+
+  var sheetCloseBtn = document.getElementById("vcardSheetClose");
+  if (sheetCloseBtn) sheetCloseBtn.addEventListener("click", hideVCardSheet);
+  if (sheetEl) {
+    sheetEl.addEventListener("click", function (e) { if (e.target === sheetEl) hideVCardSheet(); });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) hideVCardSheet();
+  });
 
   document.querySelectorAll("[data-action]").forEach(function (el) {
     if (el.id === "vcardBtn" || el.id === "shareBtn") return;
