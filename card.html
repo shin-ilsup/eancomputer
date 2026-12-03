@@ -408,7 +408,7 @@
     <p class="sheet-t" id="imgSheetTitle">명함 이미지를 저장했어요!</p>
     <p class="sheet-d" id="imgSheetDesc">사진첩(갤러리)이나 <b>다운로드</b>에서 확인해 주세요. 바로 안 보이면 아래 <b>명함 이미지 열기</b>를 누른 뒤 이미지를 길게 눌러 <b>‘사진첩에 저장’</b>을 선택하세요.</p>
     <div class="sheet-acts">
-      <a class="sheet-btn primary" id="imgOpen" href="./iancom-card-image.png" target="_blank" rel="noopener" data-action="card_image_open">명함 이미지 열기</a>
+      <a class="sheet-btn primary" id="imgOpen" href="./iancom-card-imag.jpg" target="_blank" rel="noopener" data-action="card_image_open">명함 이미지 열기</a>
       <button class="sheet-btn" type="button" id="imgCloseBtn">닫기</button>
     </div>
   </div>
@@ -624,8 +624,8 @@
   }
 
   /* ── 명함 이미지 저장 (사진첩 보관) ────── */
-  var CARD_IMG_URL = "./iancom-card-image.png";
-  var CARD_IMG_NAME = "이안컴퓨터-가좌점-명함.png";
+  var CARD_IMG_URL = "./iancom-card-imag.jpg";
+  var CARD_IMG_NAME = "이안컴퓨터-가좌점-명함.jpg";
   var IMG_W = 1800, IMG_H = 1000;
   var IMG_FONT = '"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
 
@@ -804,10 +804,12 @@
   }
 
   function toPngFile(blob) {
+    var mime = blob && blob.type ? blob.type : "image/jpeg";
+    var fname = mime.indexOf("png") >= 0 ? "이안컴퓨터-가좌점-명함.png" : CARD_IMG_NAME;
     try {
-      return new File([blob], CARD_IMG_NAME, { type: "image/png" });
+      return new File([blob], fname, { type: mime });
     } catch (e) {
-      try { blob.name = CARD_IMG_NAME; } catch (e2) {}
+      try { blob.name = fname; } catch (e2) {}
       return blob;
     }
   }
