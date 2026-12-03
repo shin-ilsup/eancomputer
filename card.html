@@ -406,7 +406,8 @@
   <div class="sheet-box">
     <button class="sheet-x" type="button" id="imgSheetClose" aria-label="안내 닫기">✕</button>
     <p class="sheet-t" id="imgSheetTitle">명함 이미지를 저장했어요!</p>
-    <p class="sheet-d" id="imgSheetDesc">사진첩(갤러리)이나 <b>다운로드</b>에서 확인해 주세요. 바로 안 보이면 아래 <b>명함 이미지 열기</b>를 누른 뒤 이미지를 길게 눌러 <b>‘사진첩에 저장’</b>을 선택하세요.</p>
+    <img id="imgPreview" src="./iancom-card-imag.jpg" alt="이안컴퓨터 가좌점 명함" style="width:100%;height:auto;border-radius:10px;margin:0 0 12px;display:block;box-shadow:0 4px 12px rgba(15,23,42,.12);">
+    <p class="sheet-d" id="imgSheetDesc">사진첩(갤러리 <b>Download</b> 폴더)에 저장했어요! 안 보이면 위 명함 이미지를 길게 눌러 <b>‘이미지 저장’</b>을 선택하세요.</p>
     <div class="sheet-acts">
       <a class="sheet-btn primary" id="imgOpen" href="./iancom-card-imag.jpg" target="_blank" rel="noopener" data-action="card_image_open">명함 이미지 열기</a>
       <button class="sheet-btn" type="button" id="imgCloseBtn">닫기</button>
@@ -638,11 +639,11 @@
   var IMG_SHEET_MSG = {
     saved: {
       title: "명함 이미지를 저장했어요!",
-      desc: "사진첩(갤러리)이나 <b>다운로드</b>에서 확인해 주세요. 바로 안 보이면 아래 <b>명함 이미지 열기</b>를 누른 뒤 이미지를 길게 눌러 <b>‘사진첩에 저장’</b>을 선택하세요."
+      desc: "사진첩(갤러리 <b>Download</b> 폴더)에 저장했어요! 안 보이면 위 명함 이미지를 길게 눌러 <b>‘이미지 저장’</b>을 선택하세요."
     },
     blocked: {
-      title: "이미지를 자동으로 저장하지 못했어요",
-      desc: "아래 <b>명함 이미지 열기</b>를 누른 뒤 이미지를 길게 눌러 <b>‘사진첩에 저장’</b>을 선택해 주세요."
+      title: "위 이미지를 길게 눌러 저장해 주세요",
+      desc: "브라우저에서 자동 다운로드가 막혔을 때는 위 명함 이미지를 길게 눌러 <b>‘이미지 저장’</b>을 선택하거나, 아래 <b>명함 이미지 열기</b>를 눌러 주세요."
     }
   };
 
@@ -876,8 +877,7 @@
     setImgLabel("이미지 준비 중…", "준비 중…");
     track("card_image_save");
     fetchCardImage().then(function (blob) {
-      var shared = shareCardImage(toPngFile(blob));
-      if (!shared) downloadCardImage(blob);
+      downloadCardImage(blob);
     }).catch(function () {
       showImgSheet("blocked");
       track("card_image_fail");
