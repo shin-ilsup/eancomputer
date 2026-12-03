@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:;신일섭;;;
+FN;CHARSET=UTF-8:이안컴퓨터 가좌점 (대표 신일섭)
+ORG;CHARSET=UTF-8:이안컴퓨터 가좌점
+TITLE;CHARSET=UTF-8:대표
+TEL;TYPE=WORK,VOICE:032-577-9505
+ADR;TYPE=WORK;CHARSET=UTF-8:;;인천광역시 서해구 고래울로24번길 1;인천광역시;서해구;22821;대한민국
+URL:https://shin-ilsup.github.io/eancomputer/
+NOTE;CHARSET=UTF-8:2009년부터 17년째 · 조립PC · 컴퓨터/노트북 수리 · 윈도우/네트워크 · 복합기 임대
+REV:2026-12-03T00:00:00Z
+END:VCARD
