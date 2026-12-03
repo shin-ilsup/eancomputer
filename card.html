@@ -339,10 +339,10 @@
         <span class="bl"><b>전화 걸기</b><small>032-577-9505 · 바로 상담</small></span>
       </a>
 
-      <button class="btn save" type="button" id="vcardBtn" data-action="vcard">
+      <a class="btn save" id="vcardBtn" href="./iancom-card.vcf" target="_blank" rel="noopener" data-action="vcard">
         <span class="bi"><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg></span>
         <span class="bl"><b>연락처 저장</b><small>주소록에 바로 추가</small></span>
-      </button>
+      </a>
 
       <button class="btn img" type="button" id="cardImgBtn" data-action="card_image_save">
         <span class="bi"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
@@ -960,7 +960,7 @@
 
   /* ── 이벤트 연결 ───────────────────────── */
   var vcardBtn = document.getElementById("vcardBtn");
-  if (vcardBtn) vcardBtn.addEventListener("click", saveVCard);
+  if (vcardBtn) vcardBtn.addEventListener("click", function () { track("vcard_save"); });
 
   if (cardImgBtn) cardImgBtn.addEventListener("click", saveCardImage);
 
