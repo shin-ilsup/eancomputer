@@ -1085,6 +1085,7 @@
         { id: "p41-2t", name: "SK hynix Platinum P41 2TB", spec: "NVMe · 최고급 2TB", price: 782000 }
       ],
       psu: [
+        { id: "zalman500", name: "잘만 DecaMax 500W 80PLUS STANDARD", spec: "500W · 80PLUS STANDARD · 사무·인강", price: 58000, watt: 500 },
         { id: "a600dn", name: "MSI MAG A600DN 600W 80PLUS STANDARD", spec: "600W · 사무·실속 구성", price: 66000, watt: 600 },
         { id: "sunroot", name: "썬루트 PN 700W 80PLUS BRONZE ATX3.1", spec: "700W · 사무·가성비 구성", price: 65000, watt: 700 },
         { id: "aone", name: "AONE STORM 80PLUS BRONZE 700W", spec: "700W · 실속형", price: 71000, watt: 700 },
@@ -1115,7 +1116,7 @@
     var CAT_LABEL = { cpu: "CPU", cooler: "쿨러", mb: "메인보드", ram: "메모리", gpu: "그래픽카드", ssd: "SSD", psu: "파워", "case": "케이스" };
 
     var PRESETS = {
-      office: { label: "사무·인강", parts: { cpu: "i3-14100", cooler: "stock", mb: "h610k", ram: "ddr4-16", gpu: "none", ssd: "nv512", psu: "sunroot", "case": "glory" } },
+      office: { label: "사무·인강", parts: { cpu: "i3-14100", cooler: "stock", mb: "h610k", ram: "ddr4-16", gpu: "none", ssd: "nv512", psu: "zalman500", "case": "glory" } },
       fhd: { label: "게이밍 FHD", parts: { cpu: "r5-7500f", cooler: "a620", mb: "b650k", ram: "ddr5-16", gpu: "rtx5060", ssd: "nv3-1t", psu: "excel700", "case": "r260" } },
       qhd: { label: "게이밍 QHD", parts: { cpu: "r5-9600x", cooler: "a620", mb: "b650k", ram: "ddr5-32a", gpu: "rtx5060ti16", ssd: "nv3-1t", psu: "excel700", "case": "r260" } },
       uhd: { label: "하이엔드 4K", parts: { cpu: "r7-9800x3d", cooler: "nautilus", mb: "b650k", ram: "ddr5-32a", gpu: "rtx5070ti", ssd: "nv3-2t", psu: "msi850", "case": "t300" } },
